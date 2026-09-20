@@ -75,7 +75,11 @@ This API allows you to upload files to the [GroupDocs Cloud Storage](https://
 {{< tabs "example3">}} {{< tab "Request" >}}
 
 ```bash
-curl -X POST "https://api.groupdocs.cloud/v1.0/classification/storage/file/classificationdocs%2Fone-page2.docx?storageName#MyStorage" -H  "accept: application/json" -H  "authorization: Bearer [Access Token]"
+curl -X PUT \
+  "https://api.groupdocs.cloud/v1.0/classification/storage/file/classificationdocs/one-page2.docx?storageName=MyStorage" \
+  -H "Authorization: Bearer $JWT_TOKEN" \
+  -H "Accept: application/json" \
+  -F "File=@one-page2.docx"
 ```
 
 {{< /tab >}} {{< tab "Response" >}}
